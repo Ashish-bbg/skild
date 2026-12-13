@@ -1,7 +1,6 @@
+import { Show, UserButton } from "@clerk/tanstack-react-start";
 import { Link } from "@tanstack/react-router";
 import { LogIn } from "lucide-react";
-
-import React from "react";
 
 const Navbar = () => {
   return (
@@ -15,10 +14,17 @@ const Navbar = () => {
         </Link>
       </div>
       <div className="actions">
-        <Link to="/sign-in/$" className="btn-primary">
-          <LogIn size="16" />
-          Sign in
-        </Link>
+        <Show when="signed-in">
+          <UserButton />
+        </Show>
+
+        <Show when="signed-out">
+          {/* <SignInButton mode="modal" /> */}
+          <Link to="/sign-in/$" className="btn-primary">
+            <LogIn size={16} />
+            Sign in
+          </Link>
+        </Show>
       </div>
     </nav>
   );
