@@ -1,0 +1,67 @@
+export const dummySkills: SkillsRecord[] = [
+  {
+    id: "skl_01j8x9k2m4n6p8q0r2s4t6v8w0",
+    title: "Write Code",
+    slug: "write-code",
+    description:
+      "Generates clean, modular TypeScript and React code following project conventions.",
+    category: "Development",
+    tags: ["typescript", "react", "code-generation", "refactoring"],
+    installCommand: "npx skills add core/write-code",
+    createdAt: "2026-12-01T10:15:30.000Z",
+    authClerkId: "user_2p9K8mN4vQ7xL1zR5tW3yB6cD0",
+    authEmail: "alex.dev@example.com",
+  },
+  {
+    id: "skl_02a4b6c8d0e2f4g6h8j0k2m4n6",
+    title: "API Load Tester",
+    slug: "api-load-tester",
+    description:
+      "Simulates concurrent HTTP traffic against REST endpoints to measure latency and error rates.",
+    category: "Testing & QA",
+    tags: ["performance", "http", "benchmarking", "rest-api"],
+    installCommand: "npx skills add qa/api-load-tester",
+    createdAt: "2026-12-05T14:42:10.000Z",
+    authClerkId: "user_2q1M3nP5rT7vX9zB2dF4hJ6kL8",
+    authEmail: "priya.qa@example.com",
+  },
+  {
+    id: "skl_03p5q7r9s1t3v5w7x9y1z3a5b7",
+    title: "SQL Query Optimizer",
+    slug: "sql-query-optimizer",
+    description:
+      "Analyzes slow database queries, suggests composite indexes, and rewrites inefficient joins.",
+    category: "Database",
+    tags: ["sql", "postgres", "indexing", "query-tuning"],
+    installCommand: "npx skills add db/sql-query-optimizer",
+    createdAt: "2026-12-08T08:20:00.000Z",
+    authClerkId: null,
+    authEmail: null,
+  },
+  {
+    id: "skl_04c6d8e0f2g4h6j8k0m2n4p6q8",
+    title: "Docker Compose Generator",
+    slug: "docker-compose-generator",
+    description:
+      "Scaffolds multi-container Docker configurations with health checks, networks, and volume mounts.",
+    category: "DevOps",
+    tags: ["docker", "containers", "infrastructure", "yaml"],
+    installCommand: "npx skills add devops/docker-compose-generator",
+    createdAt: "2026-12-10T19:05:45.000Z",
+    authClerkId: "user_2r8T0vX2zB4dF6hJ8kL0mN2pQ4",
+    authEmail: null,
+  },
+  {
+    id: "skl_05r7s9t1v3w5x7y9z1a3b5c7d9",
+    title: "UI Accessibility Auditor",
+    slug: "ui-accessibility-auditor",
+    description:
+      "Scans JSX components for missing ARIA attributes, keyboard traps, and color contrast issues.",
+    category: "Frontend",
+    tags: ["a11y", "wcag", "accessibility", "ui"],
+    installCommand: "npx skills add ui/ui-accessibility-auditor",
+    createdAt: null,
+    authClerkId: null,
+    authEmail: null,
+  },
+];
