@@ -7,9 +7,15 @@ import {
   Copy,
   MessageSquare,
 } from "lucide-react";
-import React, { useState } from "react";
+import { usePostHog } from "@posthog/react";
+import { useState } from "react";
+
+const isPostHogConfigured = Boolean(
+  import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim(),
+);
 
 const SkillCard = ({
+  id,
   authEmail,
   category,
   createdAt,
@@ -19,10 +25,29 @@ const SkillCard = ({
   title,
 }: SkillsRecord) => {
   const [copied, setCopied] = useState(false);
+  const posthog = usePostHog();
+
+  const handleOpen = (source: "overlay" | "title" | "open_button") => {
+    if (isPostHogConfigured) {
+      posthog.capture("skill_opened", {
+        skill_id: id,
+        skill_title: title,
+        skill_category: category,
+        source,
+      });
+    }
+  };
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(installCommand);
+      if (isPostHogConfigured) {
+        posthog.capture("skill_install_command_copied", {
+          skill_id: id,
+          skill_title: title,
+          skill_category: category,
+        });
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -36,6 +61,7 @@ const SkillCard = ({
         tabIndex={-1}
         aria-label={`Open ${title}`}
         className="overlay"
+        onClick={() => handleOpen("overlay")}
       />
       <div className="chrome">
         <div className="chrome-bar">
@@ -65,7 +91,11 @@ const SkillCard = ({
         </div>
 
         <div className="summary">
-          <Link to="/skills" className="title-link">
+          <Link
+            to="/skills"
+            className="title-link"
+            onClick={() => handleOpen("title")}
+          >
             <h3>{title}</h3>
           </Link>
 
@@ -101,7 +131,12 @@ const SkillCard = ({
           </div>
 
           <div className="actions">
-            <Link to="/skills" className="open" title={`Open ${title}`}>
+            <Link
+              to="/skills"
+              className="open"
+              title={`Open ${title}`}
+              onClick={() => handleOpen("open_button")}
+            >
               <span>Open</span>
               <ArrowUpRight size={14} />
             </Link>

@@ -14,6 +14,20 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
+    // Render errors caught by route error boundaries never reach window.onerror,
+    // so report them to PostHog here (client only; server errors use posthog-node).
+    defaultOnCatch: (error, errorInfo) => {
+      if (typeof window === 'undefined') return
+      import('posthog-js')
+        .then(({ default: posthog }) => {
+          if (posthog.__loaded) {
+            posthog.captureException(error, {
+              componentStack: errorInfo?.componentStack,
+            })
+          }
+        })
+        .catch(() => {})
+    },
   })
 
   setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient })
